@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Курс Здоровая шея | Светлана Кашкина</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #fefaf5;
+            color: #2d3e2b;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c5a3a 0%, #1e3a2a 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .start-badge {
+            background: #f4b942;
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #1e3a2a;
+        }
+
+        .teacher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            margin: 40px 0;
+            padding: 30px;
+        }
+
+        .teacher-photo {
+            flex: 1;
+            text-align: center;
+        }
+
+        .teacher-photo img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 28px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .teacher-info {
+            flex: 2;
+        }
+
+        .teacher-info h2 {
+            font-size: 2rem;
+            color: #2c5a3a;
+        }
+
+        .teacher-info h3 {
+            font-size: 1.2rem;
+            color: #4b6a3b;
+            margin: 10px 0;
+        }
+
+        .pains-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin: 50px 0;
+        }
+
+        .pain-card {
+            background: white;
+            border-radius: 24px;
+            padding: 25px 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e9e2d0;
+            transition: 0.2s;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-5px);
+            border-color: #f4b942;
+        }
+
+        .pain-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .get-block {
+            background: #eef4e6;
+            border-radius: 32px;
+            padding: 40px 30px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .get-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .get-item {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f4b942;
+            color: #1e3a2a;
+            font-weight: bold;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #e0a530;
+            transform: scale(1.02);
+        }
+
+        .form-box {
+            background: white;
+            border-radius: 32px;
+            padding: 40px 30px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* Стили для Яндекс Формы */
+        .yandex-form-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        
+        .yandex-form-wrapper iframe {
+            width: 100%;
+            max-width: 650px;
+            min-height: 550px;
+            border: none;
+            border-radius: 16px;
+        }
+
+        .reviews {
+            background: #fff8ed;
+            border-radius: 32px;
+            padding: 40px 25px;
+            margin: 50px 0;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 6px solid #f4b942;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .review-name {
+            font-weight: bold;
+            color: #2c5a3a;
+        }
+
+        .contacts {
+            background: #2c5a3a;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 32px 32px 0 0;
+            margin-top: 40px;
+        }
+
+        .contacts a {
+            color: #f4b942;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .contacts .btn-contacts {
+            display: inline-block;
+            background: #f4b942;
+            color: #1e3a2a;
+            font-weight: bold;
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            margin-top: 25px;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border: none;
+        }
+        
+        .contacts .btn-contacts:hover {
+            background: #e0a530;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: #1e3a2a;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .teacher { flex-direction: column; text-align: center; }
+            .yandex-form-wrapper iframe { min-height: 520px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>Курс «Здоровая шея»</h1>
+            <p>Восстановление без таблеток и операций</p>
+            <div class="start-badge">📅 Старт курса: <strong>1 июня</strong></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="teacher">
+            <div class="teacher-photo">
+                <img src="foto1.jpg" alt="Светлана Кашкина" onerror="this.src='https://placehold.co/400x400?text=Светлана+Кашкина'">
+            </div>
+            <div class="teacher-info">
+                <h2>Кашкина Светлана Алексеевна</h2>
+                <h3>Инструктор по кинезиооздоровлению (15 лет стажа)</h3>
+                <p>✅ Основательница оздоровительного клуба «Восточный»</p>
+                <p>✅ Автор методик BURN OUT и тренировки (Здоровая спина + стопы) для детей</p>
+                <p>✅ Помогла более 500 людям вернуть здоровье шеи и спины</p>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; color:#2c5a3a; margin-top: 20px;">Курс поможет, если вас беспокоит:</h2>
+        <div class="pains-grid">
+            <div class="pain-card"><div class="pain-emoji">🧑‍💻</div><p>Шея болит от сидячей работы</p></div>
+            <div class="pain-card"><div class="pain-emoji">🤕</div><p>Головные боли, мигрени</p></div>
+            <div class="pain-card"><div class="pain-emoji">🔄</div><p>Хруст и скованность в шее</p></div>
+            <div class="pain-card"><div class="pain-emoji">😵</div><p>Головокружение, скачки давления</p></div>
+            <div class="pain-card"><div class="pain-emoji">🦾</div><p>Онемение рук, слабость</p></div>
+        </div>
+
+        <div class="get-block">
+            <h2 style="color:#2c5a3a;">Что даст вам курс «Здоровая шея»</h2>
+            <div class="get-grid">
+                <div class="get-item">✅ Избавитесь от болей в шее, плечах и голове</div>
+                <div class="get-item">✅ Вернете лёгкость поворота головы</div>
+                <div class="get-item">✅ Нормализуете давление и сон</div>
+                <div class="get-item">✅ Забудете про хруст и скованность</div>
+                <div class="get-item">✅ Вернете энергию и работоспособность</div>
+                <div class="get-item">✅ Остановите остеохондроз без лекарств</div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <a href="#form" class="btn">📝 Записаться на курс</a>
+        </div>
+
+        <div style="text-align: center; margin: 30px 0;">
+            <img src="foto2.png" alt="Занятие с инструктором" style="width:100%; max-width: 500px; border-radius: 32px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);" onerror="this.src='https://placehold.co/500x500?text=Занятие'">
+        </div>
+
+        <div class="reviews">
+            <h2 style="text-align: center; color:#2c5a3a;">Отзывы наших участниц</h2>
+            <div class="review-grid">
+                <div class="review-card"><div class="review-text">«У меня была грыжа и протрузия, хотели оперировать. Решила пойти другим путём – кинезиотренировки со Светланой Алексеевной. После 3 курсов на снимках всё чисто, боли ушли! Похудела на 8 кг, чувствую лёгкость.»</div><div class="review-name">— Елена, 42 года</div></div>
+                <div class="review-card"><div class="review-text">«Спина перестала болеть после первого месяца занятий! Шею как будто заново родила. Раньше не могла повернуть голову, а теперь всё отлично.»</div><div class="review-name">— Марина, 35 лет</div></div>
+                <div class="review-card"><div class="review-text">«Руки наконец поднимаются без хруста и боли! Я забыла про утреннюю скованность. Кинезиотерапия творит чудеса.»</div><div class="review-name">— Ольга, 51 год</div></div>
+                <div class="review-card"><div class="review-text">«У меня сидячая работа, вечно ныла поясница и затекала шея. После курса у Светланы Алексеевны дискомфорт ушёл полностью! Появилась энергия.»</div><div class="review-name">— Ирина, 29 лет</div></div>
+                <div class="review-card"><div class="review-text">«Давление нормализовалось, перестала пить таблетки! Светлана Алексеевна помогла восстановить сосуды, теперь бегаю с внуками.»</div><div class="review-name">— Татьяна, 60 лет</div></div>
+                <div class="review-card"><div class="review-text">«Мне 47 лет, после занятий ушла тяжесть в ногах, прошёл остеохондроз. Рекомендую всем, кто хочет жить без боли!»</div><div class="review-name">— Наталья</div></div>
+                <div class="review-card"><div class="review-text">«Колени больше не болят, смогла вернуться к активным прогулкам. Огромное спасибо Светлане Алексеевне за профессионализм и заботу!»</div><div class="review-name">— Валентина, 58 лет</div></div>
+            </div>
+        </div>
+
+        <!-- Блок с кнопкой для открытия формы -->
+    <div id="form" class="form-box">
+    <h3 style="color:#2c5a3a; margin-bottom: 15px;">Оставьте заявку на курс «Здоровая шея»</h3>
+    <p style="margin-bottom: 20px;">Старт 1 июня. Количество мест ограничено.</p>
+    
+        <!-- 
+       ПРОСТОЕ РЕШЕНИЕ: Кнопка, которая открывает форму в новой вкладке.
+       Ваш сайт остаётся открытым, человек заполняет форму и возвращается.
+        -->
+        <a href="https://forms.yandex.ru/u/6a0ea4f484227c6990ab770d" 
+       target="_blank" 
+       class="btn" 
+       style="display: inline-block; text-decoration: none;">
+       📝 Перейти к заполнению формы
+        </a>
+    
+        <p style="font-size: 0.8rem; margin-top: 15px; color: #666;">
+        Нажмите на кнопку, чтобы перейти к форме (откроется в новой вкладке)
+     </p>
+        </div>
+
+        <div class="contacts">
+            <h3>Контакты для связи</h3>
+            <p>📧 <a href="mailto:svet.melanj@yandex.ru">svet.melanj@yandex.ru</a></p>
+            <p>📞 <a href="tel:+79170405599">+7 917 040-55-99</a></p>
+            <p>📍 г. Салават, ул. Бочкарева 11Б</p>
+            <a href="#form" class="btn-contacts">📋 Записаться сейчас</a>
+        </div>
+    </div>
+    <div class="footer">
+        © 2026 Оздоровительный клуб «Восточный» | Курс «Здоровая шея»
+    </div>
+</body>
+</html>
